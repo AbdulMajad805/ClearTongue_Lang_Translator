@@ -152,18 +152,7 @@ label {
     justify-content: center; padding-bottom: 4px;
 }
 hr { border-color: rgba(255,255,255,0.06) !important; margin: 1.2rem 0 !important; }
-.stAlert { border-radius: 12px !important; font-family: 'DM Sans', sans-serif !important; }
-.info-box {
-    background: rgba(52,211,153,0.05);
-    border: 1px solid rgba(52,211,153,0.18);
-    border-radius: 14px;
-    padding: 1rem 1.4rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.88rem;
-    color: #94a3b8;
-    line-height: 1.7;
-}
-            
+.stAlert { border-radius: 12px !important; font-family: 'DM Sans', sans-serif !important; }          
 </style>
 """, unsafe_allow_html=True)
 
@@ -260,8 +249,6 @@ tgt_lang_names = [n for n in lang_names if n != "Auto Detect"]
 
 # ── Translation function ──────────────────────────────────────────────────────
 def translate_text(text: str, target_code: str, source_code: str = "auto"):
-    """Translate text using Google Translate via deep-translator.
-    """
     translator = GoogleTranslator(source=source_code, target=target_code)
     translated = translator.translate(text)
     return translated
@@ -269,8 +256,8 @@ def translate_text(text: str, target_code: str, source_code: str = "auto"):
 # ── Session state ─────────────────────────────────────────────────────────────
 for k, v in {
     "translation": "",
-    "src_lang":    "English",
-    "tgt_lang":    "Auto Detect",
+    "src_lang":    "Auto Detect",
+    "tgt_lang":    "English",
 }.items():
     if k not in st.session_state:
         st.session_state[k] = v
@@ -279,13 +266,6 @@ for k, v in {
 st.markdown('<h1 class="main-title">🗣️ ClearTongue</h1>', unsafe_allow_html=True)
 st.markdown('<p class="sub-title">Speak clearly in any language — instant, free, effortless translation</p>', unsafe_allow_html=True)
 st.markdown('<div class="dev-name"><span class="my-badge">Developed by ABDUL MAJID</span></div>', unsafe_allow_html=True)
-
-st.markdown("""
-<div class="info-box">
-    ✅ <b>No API key, no signup, zero configuration</b> — works immediately<br>
-    ⚡ <b>Fast</b> — uses Google's servers, accessible worldwide including Pakistan<br>
-</div>
-""", unsafe_allow_html=True)
 
 # ── Language selectors ────────────────────────────────────────────────────────
 c1, c2, c3 = st.columns([5, 1, 5])
@@ -388,13 +368,10 @@ with right:
                     )
                 except Exception as e:
                     st.warning(f"TTS error: {e}")
-
 # ── Translation trigger ───────────────────────────────────────────────────────
 if translate_clicked:
     if not input_text.strip():
         st.warning("⚠️ Please enter some text to translate.")
-    elif len(input_text) > 5000:
-        st.error("❌ Text exceeds 5,000 characters. Please shorten it.")
     elif source_lang != "Auto Detect" and source_lang == target_lang:
         st.info("ℹ️ Source and target languages are the same.")
     else:
