@@ -304,10 +304,9 @@ with left:
         height=230,
         label_visibility="collapsed",
     )
-    n     = len(input_text)
-    color = "#ef4444" if n > 4800 else ("#f59e0b" if n > 4000 else "#334155")
-    st.markdown(f'<p class="char-count" style="color:{color}">{n:,} / 5,000</p>',
-                unsafe_allow_html=True)
+    n = len(input_text.split()) if input_text.strip() else 0
+    st.markdown(f'<p class="char-count" style="color:#334155">{n} words · {len(input_text):,} chars</p>',
+            unsafe_allow_html=True)
     translate_clicked = st.button("Translate →", use_container_width=True, type="primary")
 
 with right:
